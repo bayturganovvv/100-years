@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AFTER 100 YEARS — Silent 2D Animated Short Film</title>
+  <meta name="description" content="AFTER 100 YEARS (100 yildan keyin) — A 5-minute silent, hand-painted 2D animated short film by Azizbek about time, love, loss, and acceptance. Hamma narsaning o'z vaqti bor.">
+  <meta name="author" content="Azizbek">
+  <meta name="theme-color" content="#05060C">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="video.movie">
+  <meta property="og:title" content="AFTER 100 YEARS — 2D Animated Short Film">
+  <meta property="og:description" content="Hamma narsaning o'z vaqti bor. A 5-minute silent 2D animated short film crafted entirely in HTML, SVG, Canvas, and Web Audio.">
+  <meta property="og:site_name" content="AFTER 100 YEARS">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AFTER 100 YEARS — 2D Animated Short Film">
+  <meta name="twitter:description" content="Hamma narsaning o'z vaqti bor. A 5-minute silent 2D animated short film by Azizbek.">
+
+  <!-- Inline SVG Golden Butterfly Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305060C'/%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23FFF4C4'/%3E%3Cstop offset='55%25' stop-color='%23FFD97A'/%3E%3Cstop offset='100%25' stop-color='%23FFB347' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='24' fill='url(%23g)' opacity='0.5'/%3E%3Cpath d='M32 29 C23 14, 10 18, 12 30 C13 38, 24 38, 32 34 C40 38, 51 38, 52 30 C54 18, 41 14, 32 29 Z' fill='%23FFD97A' fill-opacity='0.85' stroke='%23FFF1C9' stroke-width='1.5'/%3E%3Cpath d='M32 34 C25 38, 17 47, 22 50 C26 52, 30 43, 32 38 C34 43, 38 52, 42 50 C47 47, 39 38, 32 34 Z' fill='%23FFB347' fill-opacity='0.8' stroke='%23FFF1C9' stroke-width='1.2'/%3E%3Cellipse cx='32' cy='34' rx='2.2' ry='7' fill='%23FFF8E1'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts with offline-safe system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Desktop / Laptop Only Guard -->
+  <section id="desktop-guard" class="desktop-guard" aria-labelledby="guard-title" hidden>
+    <div class="guard-card">
+      <svg class="guard-butterfly" aria-hidden="true" viewBox="0 0 80 80" width="64" height="64">
+        <circle cx="40" cy="40" r="30" fill="rgba(255, 217, 122, 0.14)"></circle>
+        <path d="M40 36 C28 18, 12 24, 15 38 C17 48, 30 48, 40 43 C50 48, 63 48, 65 38 C68 24, 52 18, 40 36 Z" fill="#FFD97A" fill-opacity="0.82" stroke="#FFF1C9" stroke-width="1.6"></path>
+        <path d="M40 43 C31 48, 22 59, 28 62 C33 65, 38 54, 40 48 C42 54, 47 65, 52 62 C58 59, 49 48, 40 43 Z" fill="#FFB347" fill-opacity="0.78" stroke="#FFF1C9" stroke-width="1.4"></path>
+        <ellipse cx="40" cy="42" rx="2.6" ry="9" fill="#FFF7DE"></ellipse>
+      </svg>
+      <h1 id="guard-title" class="guard-heading">AFTER 100 YEARS</h1>
+      <p class="guard-uz" lang="uz">Bu film faqat noutbuk yoki kompyuterda ochiladi.</p>
+      <p class="guard-en">This film is made for laptop or desktop screens.</p>
+    </div>
+  </section>
+
+  <!-- Loading Overlay -->
+  <div id="loading-screen" class="loading-screen" role="status" aria-label="Loading film">
+    <div class="loading-inner">
+      <svg class="loading-butterfly" aria-hidden="true" viewBox="0 0 80 80" width="76" height="76">
+        <defs>
+          <radialGradient id="loadGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF5CF" stop-opacity="0.95"></stop>
+            <stop offset="55%" stop-color="#FFD97A" stop-opacity="0.45"></stop>
+            <stop offset="100%" stop-color="#FFB347" stop-opacity="0"></stop>
+          </radialGradient>
+        </defs>
+        <circle cx="40" cy="40" r="36" fill="url(#loadGlow)"></circle>
+        <g class="butterfly-wings">
+          <path d="M40 36 C28 17, 11 23, 14 38 C16 48, 30 48, 40 43 C50 48, 64 48, 66 38 C69 23, 52 17, 40 36 Z" fill="#FFD97A" fill-opacity="0.88" stroke="#FFF3D1" stroke-width="1.5"></path>
+          <path d="M40 43 C31 48, 22 59, 28 62 C33 65, 38 54, 40 48 C42 54, 47 65, 52 62 C58 59, 49 48, 40 43 Z" fill="#FFB347" fill-opacity="0.82" stroke="#FFF3D1" stroke-width="1.3"></path>
+        </g>
+        <ellipse cx="40" cy="42" rx="2.5" ry="9" fill="#FFFDF5"></ellipse>
+      </svg>
+      <p class="loading-label">
+        <span lang="uz">Tayyorlanmoqda…</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>Preparing film…</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Landing Screen -->
+  <div id="landing-screen" class="landing-screen">
+    <canvas id="landing-canvas" class="landing-canvas" aria-hidden="true"></canvas>
+    <div class="landing-vignette" aria-hidden="true"></div>
+
+    <main class="landing-main">
+      <div class="landing-emblem" aria-hidden="true">
+        <svg viewBox="0 0 80 80" width="54" height="54">
+          <circle cx="40" cy="40" r="32" fill="rgba(255, 217, 122, 0.12)"></circle>
+          <path d="M40 36 C28 17, 11 23, 14 38 C16 48, 30 48, 40 43 C50 48, 64 48, 66 38 C69 23, 52 17, 40 36 Z" fill="#FFD97A" fill-opacity="0.85" stroke="#FFF3D1" stroke-width="1.5"></path>
+          <path d="M40 43 C31 48, 22 59, 28 62 C33 65, 38 54, 40 48 C42 54, 47 65, 52 62 C58 59, 49 48, 40 43 Z" fill="#FFB347" fill-opacity="0.8" stroke="#FFF3D1" stroke-width="1.3"></path>
+          <ellipse cx="40" cy="42" rx="2.4" ry="8.5" fill="#FFFDF5"></ellipse>
+        </svg>
+      </div>
+
+      <p class="landing-kicker" lang="uz">SO’ZSIZ 2D ANIMATSION QISQA METRAJLI FILM</p>
+      <h1 class="landing-title">AFTER 100 YEARS</h1>
+      <p class="landing-tagline" lang="uz">“Hamma narsaning o’z vaqti bor.”</p>
+
+      <p class="landing-desc">
+        <span lang="uz">Jasur umrboqiy bo’lishni tilaydi — biroq u sevgan insonlar ko’z o’ngida qarib, birin-ketin ketaveradi.</span>
+        <span class="landing-desc-en">A silent hand-painted short film about longing for eternity, witnessing time pass, and learning to let go.</span>
+      </p>
+
+      <div class="landing-actions">
+        <button id="play-film-btn" type="button" class="play-hero-btn">
+          <svg class="btn-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+            <path d="M8 5.5v13l10.5-6.5L8 5.5z" fill="currentColor"></path>
+          </svg>
+          <span><span lang="uz">Filmni boshlash</span> <span aria-hidden="true">/</span> Play film</span>
+        </button>
+
+        <div class="cut-switcher" role="group" aria-label="Film version">
+          <a id="cut-main-link" href="?" class="cut-pill is-active">
+            Main Cut · 05:00
+          </a>
+          <a id="cut-extended-link" href="?cut=extended" class="cut-pill">
+            Extended Cut · 10:00
+          </a>
+        </div>
+      </div>
+
+      <p class="landing-meta">
+        <span><span lang="uz">Muallif</span> / Author: <strong id="author-name">Azizbek</strong></span>
+        <span class="meta-dot" aria-hidden="true">·</span>
+        <span id="landing-runtime">05:00 · 17 scenes</span>
+        <span class="meta-dot" aria-hidden="true">·</span>
+        <span>Web Audio + SVG/Canvas</span>
+      </p>
+    </main>
+
+    <footer class="landing-footer">
+      <p>
+        <span lang="uz">Tovush bilan tomosha qilish tavsiya etiladi</span>
+        <span aria-hidden="true"> · </span>
+        <span>Best experienced with sound on · Space: Play/Pause · ←/→: ±5s · F: Fullscreen</span>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Theater Player -->
+  <div id="player-shell" class="player-shell" hidden inert>
+    <div id="stage-viewport" class="stage-viewport">
+      <!-- Fixed 1920x1080 Stage scaled uniformly by JS -->
+      <div id="stage" class="stage" role="region" aria-label="Animated film stage">
+        <svg id="film-svg" class="film-svg" viewBox="0 0 1920 1080" width="1920" height="1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs id="global-defs"></defs>
+          <!-- Virtual Camera Group -->
+          <g id="camera-group">
+            <g id="layer-sky"></g>
+            <g id="layer-far"></g>
+            <g id="layer-mid"></g>
+            <g id="layer-ground"></g>
+            <g id="layer-chars"></g>
+            <g id="layer-fg"></g>
+          </g>
+          <!-- Screen-space scene text & title cards -->
+          <g id="layer-text"></g>
+        </svg>
+
+        <!-- Canvas Particle System (fireflies, petals, leaves, rain, snow, dust, stars, sparkles) -->
+        <canvas id="particle-canvas" class="particle-canvas" width="1920" height="1080" aria-hidden="true"></canvas>
+
+        <!-- Light Overlay (vignette, bloom, scene color grade) -->
+        <div id="light-overlay" class="light-overlay" aria-hidden="true"></div>
+
+        <!-- Film Grain Overlay (subtle 0.05 opacity tiled noise) -->
+        <canvas id="grain-canvas" class="grain-canvas" width="512" height="512" aria-hidden="true"></canvas>
+
+        <!-- Subtitle-free Scene Title Cards HTML fallback/overlay if needed, primary typography rendered inside #layer-text -->
+      </div>
+    </div>
+
+    <!-- Live region for screen reader chapter announcements (polite) -->
+    <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Theater Controls Overlay -->
+    <div id="controls-hud" class="controls-hud">
+      <div class="controls-top">
+        <button id="back-home-btn" type="button" class="hud-chip-btn" aria-label="Return to title screen">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+            <path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span>AFTER 100 YEARS</span>
+        </button>
+
+        <div class="scene-badge" id="scene-badge">
+          <span id="scene-label">Scene 1 · The River</span>
+        </div>
+      </div>
+
+      <div class="controls-bottom">
+        <div class="scrubber-wrap" id="scrubber-wrap">
+          <div id="scrubber-tooltip" class="scrubber-tooltip" aria-hidden="true">00:00 · The River</div>
+          <div id="chapter-ticks" class="chapter-ticks" aria-hidden="true"></div>
+          <label for="seek-slider" class="visually-hidden">Film timeline scrubber</label>
+          <input id="seek-slider" class="seek-slider" type="range" min="0" max="300" step="0.05" value="0" aria-valuetext="00:00 of 05:00">
+        </div>
+
+        <div class="controls-row">
+          <div class="controls-left">
+            <button id="btn-play-pause" type="button" class="ctrl-btn" aria-label="Pause film">
+              <svg id="icon-play" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" hidden>
+                <path d="M8 5v14l11-7z" fill="currentColor"></path>
+              </svg>
+              <svg id="icon-pause" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22">
+                <path d="M7 5h3.5v14H7V5zm6.5 0H17v14h-3.5V5z" fill="currentColor"></path>
+              </svg>
+            </button>
+
+            <button id="btn-restart" type="button" class="ctrl-btn" aria-label="Restart film (R)">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+                <path d="M4 12a8 8 0 1 0 2.34-5.66L4 8.7M4 4v5h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </button>
+
+            <button id="btn-mute" type="button" class="ctrl-btn" aria-label="Mute audio (M)">
+              <svg id="icon-sound-on" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+                <path d="M11 5L6 9H2v6h4l5 4V5z" fill="currentColor"></path>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07M18.36 5.64a9 9 0 0 1 0 12.73" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></path>
+              </svg>
+              <svg id="icon-sound-off" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" hidden>
+                <path d="M11 5L6 9H2v6h4l5 4V5z" fill="currentColor"></path>
+                <path d="M22 9l-6 6M16 9l6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></path>
+              </svg>
+            </button>
+
+            <div class="volume-wrap">
+              <label for="volume-slider" class="visually-hidden">Master volume</label>
+              <input id="volume-slider" class="volume-slider" type="range" min="0" max="1" step="0.02" value="0.85" aria-valuetext="85%">
+            </div>
+
+            <span class="time-readout" id="time-readout">
+              <span id="time-current">00:00</span>
+              <span class="time-sep" aria-hidden="true">/</span>
+              <span id="time-total">05:00</span>
+            </span>
+          </div>
+
+          <div class="controls-right">
+            <span class="shortcut-hint" aria-hidden="true">Space · R · M · F · ←/→</span>
+            <button id="btn-fullscreen" type="button" class="ctrl-btn" aria-label="Enter fullscreen (F)">
+              <svg id="icon-fs-enter" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+              <svg id="icon-fs-exit" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" hidden>
+                <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- End Screen Overlay -->
+    <section id="end-screen" class="end-screen" aria-labelledby="end-title" hidden inert>
+      <div class="end-card">
+        <svg class="end-butterfly" aria-hidden="true" viewBox="0 0 80 80" width="56" height="56">
+          <circle cx="40" cy="40" r="28" fill="rgba(255, 241, 201, 0.14)"></circle>
+          <path d="M40 36 C28 17, 11 23, 14 38 C16 48, 30 48, 40 43 C50 48, 64 48, 66 38 C69 23, 52 17, 40 36 Z" fill="#FFF4CF" fill-opacity="0.9" stroke="#FFFFFF" stroke-width="1.4"></path>
+          <path d="M40 43 C31 48, 22 59, 28 62 C33 65, 38 54, 40 48 C42 54, 47 65, 52 62 C58 59, 49 48, 40 43 Z" fill="#FFD97A" fill-opacity="0.86" stroke="#FFFFFF" stroke-width="1.2"></path>
+          <ellipse cx="40" cy="42" rx="2.4" ry="8.5" fill="#FFFFFF"></ellipse>
+        </svg>
+
+        <h2 id="end-title" class="end-heading">EVERYTHING HAS ITS TIME</h2>
+        <p class="end-sub" lang="uz">Hamma narsaning o’z vaqti bor.</p>
+        <p class="end-credit">
+          <span lang="uz">Muallif</span> / Directed &amp; Created by <span id="end-author">Azizbek</span>
+        </p>
+
+        <div class="end-actions">
+          <button id="btn-rewatch" type="button" class="play-hero-btn">
+            <svg class="btn-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+              <path d="M4 12a8 8 0 1 0 2.34-5.66L4 8.7M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span><span lang="uz">Qayta ko’rish</span> <span aria-hidden="true">/</span> Watch again</span>
+          </button>
+
+          <button id="btn-share" type="button" class="share-btn">
+            <svg class="btn-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+            <span><span lang="uz">Ulashish</span> <span aria-hidden="true">/</span> Share</span>
+          </button>
+        </div>
+
+        <p id="share-feedback" class="share-feedback" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Vendor GSAP 3 (local, no ES modules for file:// compatibility) -->
+  <script defer src="lib/gsap.min.js"></script>
+
+  <!-- Core configuration & shared SVG / asset builders -->
+  <script defer src="js/config.js"></script>
+  <script defer src="js/svg-utils.js"></script>
+  <script defer src="js/characters.js"></script>
+  <script defer src="js/props.js"></script>
+
+  <!-- Scenes 01 - 17 (+ Extended Cut scenes) -->
+  <script defer src="js/scenes/scene01.js"></script>
+  <script defer src="js/scenes/scene02.js"></script>
+  <script defer src="js/scenes/scene03.js"></script>
+  <script defer src="js/scenes/scene04.js"></script>
+  <script defer src="js/scenes/scene05.js"></script>
+  <script defer src="js/scenes/scene06.js"></script>
+  <script defer src="js/scenes/scene07.js"></script>
+  <script defer src="js/scenes/scene08.js"></script>
+  <script defer src="js/scenes/scene09.js"></script>
+  <script defer src="js/scenes/scene10.js"></script>
+  <script defer src="js/scenes/scene10b.js"></script>
+  <script defer src="js/scenes/scene11.js"></script>
+  <script defer src="js/scenes/scene12.js"></script>
+  <script defer src="js/scenes/scene13.js"></script>
+  <script defer src="js/scenes/scene13b.js"></script>
+  <script defer src="js/scenes/scene14.js"></script>
+  <script defer src="js/scenes/scene15.js"></script>
+  <script defer src="js/scenes/scene15b.js"></script>
+  <script defer src="js/scenes/scene16.js"></script>
+  <script defer src="js/scenes/scene17.js"></script>
+
+  <!-- Particles, Audio, Engine & UI -->
+  <script defer src="js/particles.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/engine.js"></script>
+  <script defer src="js/ui.js"></script>
+</body>
+</html>
